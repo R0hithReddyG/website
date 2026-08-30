@@ -5,7 +5,7 @@ interface Props {
   events: GitHubEvent[];
 }
 
-function describeEvent(event: GitHubEvent): { icon: React.ReactNode; text: string } {
+function describeEvent(event: GitHubEvent): { icon: React.ReactNode; text: string; repo: string } {
   const payload = event.payload as Record<string, unknown>;
   const repoName = event.repo.name.split("/")[1] ?? event.repo.name;
 
@@ -14,44 +14,51 @@ function describeEvent(event: GitHubEvent): { icon: React.ReactNode; text: strin
       const count = (payload.commits as unknown[])?.length ?? 0;
       return {
         icon: <PushIcon />,
-        text: `Pushed ${count} commit${count !== 1 ? "s" : ""} to ${repoName}`,
+        text: `Pushed ${count} commit${count !== 1 ? "s" : ""} to `,
+        repo: repoName,
       };
     }
-    case "CreateEvent": {
+    case "CreateEvent":
       return {
         icon: <CreateIcon />,
-        text: `Created ${payload.ref_type} "${String(payload.ref ?? "")}" in ${repoName}`,
+        text: `Created ${payload.ref_type} "${String(payload.ref ?? "")}" in `,
+        repo: repoName,
       };
-    }
     case "DeleteEvent":
       return {
         icon: <DeleteIcon />,
-        text: `Deleted ${payload.ref_type} in ${repoName}`,
+        text: `Deleted ${payload.ref_type} in `,
+        repo: repoName,
       };
     case "IssuesEvent":
       return {
         icon: <IssueIcon />,
-        text: `${String(payload.action)} issue in ${repoName}`,
+        text: `${String(payload.action)} issue in `,
+        repo: repoName,
       };
     case "WatchEvent":
       return {
         icon: <StarIcon />,
-        text: `Starred ${repoName}`,
+        text: `Starred `,
+        repo: repoName,
       };
     case "ForkEvent":
       return {
         icon: <ForkIcon />,
-        text: `Forked ${repoName}`,
+        text: `Forked `,
+        repo: repoName,
       };
     case "PullRequestEvent":
       return {
         icon: <PRIcon />,
-        text: `${String(payload.action)} PR in ${repoName}`,
+        text: `${String(payload.action)} PR in `,
+        repo: repoName,
       };
     default:
       return {
         icon: <DefaultIcon />,
-        text: `${event.type.replace("Event", "")} in ${repoName}`,
+        text: `${event.type.replace("Event", "")} in `,
+        repo: repoName,
       };
   }
 }
@@ -59,44 +66,50 @@ function describeEvent(event: GitHubEvent): { icon: React.ReactNode; text: strin
 export default function ActivityTimeline({ events }: Props) {
   if (events.length === 0) return null;
 
-  // Show up to 10 most recent events
-  const displayed = events.slice(0, 10);
+  const displayed = events.slice(0, 12);
 
   return (
-    <section className="py-12">
-      <h2 className="mb-6 text-xl font-semibold text-white">
-        Recent Activity
-      </h2>
+    <section className="py-14">
+      <div className="section-heading mb-8">
+        <h2 className="text-xl font-semibold text-white">
+          Recent Activity
+        </h2>
+      </div>
 
-      <div className="relative space-y-0">
-        {/* Vertical line */}
-        <div className="absolute left-[11px] top-2 bottom-2 w-px bg-subtle" />
+      <div className="glass-strong rounded-2xl p-6 md:p-8">
+        <div className="relative space-y-1">
+          {/* Vertical line */}
+          <div className="absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/30 via-purple-500/20 to-transparent" />
 
-        {displayed.map((event) => {
-          const { icon, text } = describeEvent(event);
-          return (
-            <div
-              key={event.id}
-              className="relative flex items-start gap-4 py-3"
-            >
-              <div className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface ring-2 ring-subtle">
-                {icon}
+          {displayed.map((event) => {
+            const { icon, text, repo } = describeEvent(event);
+            return (
+              <div
+                key={event.id}
+                className="group relative flex items-start gap-4 rounded-lg py-3 px-2 transition-colors hover:bg-white/[0.02]"
+              >
+                <div className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface ring-2 ring-[#1a1a2e] group-hover:ring-accent/20 transition-all">
+                  {icon}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm text-gray-300">
+                    {text}
+                    <span className="font-medium text-white/80">{repo}</span>
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted/70">
+                    {timeAgo(event.created_at)}
+                  </p>
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-gray-300">{text}</p>
-                <p className="mt-0.5 text-xs text-muted">
-                  {timeAgo(event.created_at)}
-                </p>
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- tiny icons ---------- */
+/* ── Icons ── */
 
 function PushIcon() {
   return (

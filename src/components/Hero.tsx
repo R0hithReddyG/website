@@ -7,86 +7,118 @@ interface HeroProps {
 
 export default function Hero({ user, totalStars }: HeroProps) {
   return (
-    <section className="flex flex-col items-center gap-8 pt-20 pb-16 text-center md:flex-row md:items-start md:text-left md:gap-12">
-      {/* Avatar */}
-      <div className="relative shrink-0">
-        <div className="h-36 w-36 overflow-hidden rounded-full ring-4 ring-accent/30 ring-offset-4 ring-offset-surface">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={user.avatar_url}
-            alt={user.login}
-            className="h-full w-full object-cover"
-            width={144}
-            height={144}
-          />
-        </div>
-        <span className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-surface bg-green-500" />
-      </div>
+    <section className="hero-mesh relative overflow-hidden pt-24 pb-20 md:pt-32 md:pb-24">
+      {/* Subtle grid pattern overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+        }}
+      />
 
-      {/* Info */}
-      <div className="flex flex-col gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            {user.name ?? user.login}
-          </h1>
-          <p className="mt-1 text-lg text-muted">@{user.login}</p>
+      <div className="relative flex flex-col items-center gap-10 md:flex-row md:items-start md:gap-14">
+        {/* Avatar */}
+        <div className="animate-fadeUp relative shrink-0">
+          <div className="relative">
+            {/* Gradient ring behind avatar */}
+            <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-accent via-purple-500 to-emerald-500 opacity-60 blur-sm" />
+            <div className="relative h-40 w-40 overflow-hidden rounded-full ring-4 ring-surface/80 ring-offset-0 md:h-48 md:w-48">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={user.avatar_url}
+                alt={user.login}
+                className="h-full w-full object-cover"
+                width={192}
+                height={192}
+              />
+            </div>
+            {/* Online dot */}
+            <div className="pulse-ring absolute bottom-2 right-2 h-5 w-5 rounded-full border-[3px] border-surface bg-green-500" />
+          </div>
         </div>
 
-        {user.bio && (
-          <p className="max-w-xl text-base leading-relaxed text-gray-400">
-            {user.bio}
+        {/* Info */}
+        <div className="flex flex-col gap-5 text-center md:text-left">
+          <div className="animate-fadeUp delay-1">
+            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-accent">
+              Developer &amp; ML Engineer
+            </p>
+            <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+              {user.name ?? user.login}
+            </h1>
+            <p className="mt-2 text-xl text-gray-400">@{user.login}</p>
+          </div>
+
+          <p className="animate-fadeUp delay-2 max-w-xl text-base leading-relaxed text-gray-400 md:text-lg">
+            {user.bio ??
+              "Software developer exploring Machine Learning, Data Science, and Python-based solutions. Passionate about building intelligent systems and turning data into actionable insights."}
           </p>
-        )}
-        {!user.bio && (
-          <p className="max-w-xl text-base leading-relaxed text-gray-400">
-            Software developer exploring Machine Learning, Data Science, and
-            Python-based solutions. Passionate about building intelligent systems
-            and turning data into actionable insights.
-          </p>
-        )}
 
-        {/* Stats row */}
-        <div className="flex flex-wrap items-center gap-6 text-sm text-gray-400">
-          <Stat icon={<RepoIcon />} value={user.public_repos} label="repos" />
-          <Stat icon={<StarIcon />} value={totalStars} label="stars" />
-          <Stat icon={<FollowersIcon />} value={user.followers} label="followers" />
-          <Stat icon={<FollowingIcon />} value={user.following} label="following" />
+          {/* Stats row */}
+          <div className="animate-fadeUp delay-3 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+            <StatBadge icon={<RepoIcon />} value={user.public_repos} label="Repos" />
+            <StatBadge icon={<StarIcon />} value={totalStars} label="Stars" accent />
+            <StatBadge icon={<FollowersIcon />} value={user.followers} label="Followers" />
+            <StatBadge icon={<FollowingIcon />} value={user.following} label="Following" />
+          </div>
+
+          {/* CTAs */}
+          <div className="animate-fadeUp delay-4 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+            <a
+              href={user.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 rounded-xl bg-accent px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-all hover:bg-accent-hover hover:shadow-accent/30 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <GitHubLogo />
+              View on GitHub
+            </a>
+            <a
+              href="#repositories"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-gray-300 transition-all hover:bg-white/10 hover:border-white/20"
+            >
+              Explore Projects ↓
+            </a>
+          </div>
         </div>
-
-        {/* CTA */}
-        <a
-          href={user.html_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 inline-flex w-fit items-center gap-2 rounded-lg bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-        >
-          <GitHubLogo />
-          View on GitHub
-        </a>
       </div>
     </section>
   );
 }
 
-/* ---------- tiny helpers ---------- */
+/* ── Stat badge with optional accent ── */
 
-function Stat({
+function StatBadge({
   icon,
   value,
   label,
+  accent,
 }: {
   icon: React.ReactNode;
   value: number;
   label: string;
+  accent?: boolean;
 }) {
   return (
-    <span className="flex items-center gap-1.5">
-      {icon}
-      <strong className="font-semibold text-white">{value}</strong>
-      {label}
-    </span>
+    <div
+      className={`stat-badge flex items-center gap-2.5 ${
+        accent ? "border-accent/20 bg-accent/5" : ""
+      }`}
+    >
+      <span className={accent ? "text-accent" : "text-muted"}>{icon}</span>
+      <div className="flex flex-col leading-tight">
+        <span className={`text-lg font-bold ${accent ? "text-accent" : "text-white"}`}>
+          {value}
+        </span>
+        <span className="text-xs text-muted">{label}</span>
+      </div>
+    </div>
   );
 }
+
+/* ── Icons ── */
 
 function RepoIcon() {
   return (
@@ -98,7 +130,7 @@ function RepoIcon() {
 
 function StarIcon() {
   return (
-    <svg className="h-4 w-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
     </svg>
   );
