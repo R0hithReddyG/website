@@ -64,7 +64,7 @@ export default function RepoCard({ repo }: Props) {
               {repo.topics.slice(0, 4).map((t) => (
                 <span
                   key={t}
-                  className="rounded-full bg-accent/8 px-2.5 py-1 text-[11px] font-medium text-accent/90 ring-1 ring-accent/10"
+                  className="rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent/90 ring-1 ring-accent/10"
                 >
                   {t}
                 </span>

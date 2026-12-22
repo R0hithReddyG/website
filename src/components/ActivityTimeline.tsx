@@ -10,14 +10,12 @@ function describeEvent(event: GitHubEvent): { icon: React.ReactNode; text: strin
   const repoName = event.repo.name.split("/")[1] ?? event.repo.name;
 
   switch (event.type) {
-    case "PushEvent": {
-      const count = (payload.commits as unknown[])?.length ?? 0;
+    case "PushEvent":
       return {
         icon: <PushIcon />,
-        text: `Pushed ${count} commit${count !== 1 ? "s" : ""} to `,
+        text: `Pushed to `,
         repo: repoName,
       };
-    }
     case "CreateEvent":
       return {
         icon: <CreateIcon />,
