@@ -42,7 +42,7 @@ The site is now running at **http://localhost:3000**.
 
 ```bash
 npm run build    # outputs static files to ./out
-npm run preview  # serve the built output locally
+npm start        # serve the built output locally
 ```
 
 ## Project Structure
@@ -63,7 +63,7 @@ npm run preview  # serve the built output locally
 │   │   └── Footer.tsx         # Footer with links
 │   └── lib/
 │       └── github.ts          # GitHub API fetching (runs at build time)
-├── next.config.ts           # Static export config
+├── next.config.mjs          # Static export config
 ├── tailwind.config.ts       # Theme + custom colors
 ├── tsconfig.json
 └── README.md
